@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRIPPZ // Backstage Rooms (trippz.ca)</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="film-grain"></div>
+<div class="amber-leak"></div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    TRIPPZ.CA // EDMONTON, AB // INDEPENDENT ARTIST &amp; PRODUCER // WALK ALL 8 BACKSTAGE ROOMS // FIND ALL 3 HIDDEN STREET-TEAM STICKERS TO UNLOCK THE SECRET ALLEY VAULT // BOOKING &amp; PRESS KIT LIVE
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">TRIPP<span>Z</span>.CA</div>
+  <nav class="room-nav" id="roomNav">
+    <button class="nav-btn active" data-room="r1">01 Stage Door</button>
+    <button class="nav-btn" data-room="r2">02 The Booth</button>
+    <button class="nav-btn" data-room="r3">03 Lyric Book</button>
+    <button class="nav-btn" data-room="r4">04 Tape Vault</button>
+    <button class="nav-btn" data-room="r5">05 Tour Van</button>
+    <button class="nav-btn" data-room="r6">06 Merch Table</button>
+    <button class="nav-btn" data-room="r7">07 Press Lounge</button>
+    <button class="nav-btn" data-room="r8">08 Secret Alley</button>
+  </nav>
+  <button class="hunt-pill" onclick="goRoom('r8')" id="huntPill">Stickers: 0 / 3</button>
+</header>
+
+<main class="stage">
+  <!-- ROOM 1: STAGE DOOR -->
+  <section class="room active" id="r1">
+    <div class="room-hero" style="background-image:url('assets/concepts/concept_b_street_editorial.jpg')">
+      <div class="room-hero-inner">
+        <div class="eyebrow">ROOM 01 // BACKSTAGE ENTRANCE · EDMONTON, AB</div>
+        <h1 class="kinetic">NOEL "TRIPPZ"<br>UNFILTERED.</h1>
+        <p class="lead">
+          Independent hip-hop artist, producer, and storyteller. Walk through the rooms below: listen in the booth, flip through raw lyric sheets, raid the tape vault, or book a show.
+        </p>
+        <div class="btn-row">
+          <button class="btn-amber" onclick="goRoom('r2'); togglePlay(true);">Step Into The Booth</button>
+          <button class="btn-ghost" onclick="goRoom('r7')">Booking &amp; Press Kit</button>
+          <button class="btn-ghost" onclick="goRoom('r4')">Open Tape Vault</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <div class="eyebrow">STREAMING // SPOTIFY</div>
+        <h3>Official Releases &amp; Playlist</h3>
+        <div class="btn-row" style="margin-top:10px">
+          <a class="btn-amber" href="https://open.spotify.com/album/5KJwuvnEx7EgJ4uv5XWXy3" target="_blank" rel="noopener">Spotify Album I</a>
+          <a class="btn-ghost" href="https://open.spotify.com/album/2dyVONxXZKZljce896VnFj" target="_blank" rel="noopener">Spotify Album II</a>
+          <a class="btn-ghost" href="https://open.spotify.com/user/22y2pt4bxeljxxnkv6nzk3y5y/playlist/0OcVg0UMuSfhymFGImao4V" target="_blank" rel="noopener">Official Playlist</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">YOUTUBE // SINGLES &amp; VISUALS</div>
+        <h3>Watch &amp; Listen</h3>
+        <div class="btn-row" style="margin-top:10px;flex-wrap:wrap">
+          <a class="btn-ghost" href="https://youtu.be/ySxlhuZboZM" target="_blank" rel="noopener">Single 01</a>
+          <a class="btn-ghost" href="https://youtu.be/sS73RC68BVU" target="_blank" rel="noopener">Single 02</a>
+          <a class="btn-ghost" href="https://youtu.be/ZXX0eaybCCM" target="_blank" rel="noopener">Single 03</a>
+          <a class="btn-ghost" href="https://youtu.be/J9tr-W7ctK8" target="_blank" rel="noopener">Track 04</a>
+          <a class="btn-ghost" href="https://youtu.be/k9JW3S_ye28" target="_blank" rel="noopener">Track 05</a>
+          <a class="btn-ghost" href="https://youtu.be/oIYeS3JJdDQ" target="_blank" rel="noopener">Track 06</a>
+          <a class="btn-ghost" href="https://youtu.be/TL9VTYN75b0" target="_blank" rel="noopener">Track 07</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">NOEL LABS CO // ECOSYSTEM</div>
+        <h3>Live Platforms &amp; Tools</h3>
+        <div class="btn-row" style="margin-top:10px;flex-wrap:wrap">
+          <a class="btn-ghost" href="https://www.noellabsco.tech" target="_blank" rel="noopener">1-Click Fixes</a>
+          <a class="btn-ghost" href="https://www.resourcepulse.app" target="_blank" rel="noopener">ResourcePulse</a>
+          <a class="btn-ghost" href="https://white-field-017d0bc1e.3.azurestaticapps.net" target="_blank" rel="noopener">FlowState Digital</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 2: THE BOOTH -->
+  <section class="room" id="r2">
+    <div class="room-banner" style="background-image:url('assets/concepts/room_booth.jpg')">
+      <div>
+        <div class="eyebrow">ROOM 02 // LIVE AUDIO DECK &amp; VISUALIZER</div>
+        <h2>The Listening Booth</h2>
+      </div>
+    </div>
+
+    <div class="cassette-wrap" id="cassetteDeck">
+      <div class="cassette">
+        <div class="cassette-label" id="deckLabel">SIDE A · READY</div>
+        <div class="reels"><div class="reel"></div><div class="reel"></div></div>
+        <div style="font-size:0.7rem;color:#a1a1aa;text-align:center" id="deckSub">TAP PLAY TO FIRE AUDIO ENGINE</div>
+      </div>
+      <div class="viz" id="viz"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Tracklist (Live Synth Groove Preview)</h3>
+        <p>Built-in Web Audio engine plays real custom grooves right now — drop your final `.mp3` / `.wav` masters into `assets/audio/` anytime.</p>
+        <div id="trackList"></div>
+      </div>
+      <div class="card">
+        <h3>Producer Specs</h3>
+        <p><strong>Training:</strong> Pixel Blue College — Digital Audio Production (Top of Class, 100% Final Project).</p>
+        <p><strong>DAW &amp; Rig:</strong> Logic Pro / REAPER, custom vocal chains, analog-modeled bus compression.</p>
+        <button class="btn-amber" onclick="goRoom('r3')">Read The Lyrics &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 3: LYRIC BOOK -->
+  <section class="room" id="r3">
+    <div class="room-banner" style="background:linear-gradient(135deg,#18181b,#27272a)">
+      <div>
+        <div class="eyebrow">ROOM 03 // ANNOTATED BARS &amp; BACKSTORY</div>
+        <h2>The Lyric Notebook</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <p style="margin:0">Click any line below to open the studio note, BPM, and story behind the bar.</p>
+        <button class="sticker" id="stk1" onclick="findSticker(1, this)">STICKER #1 · COLLECT</button>
+      </div>
+      <div id="lyricLines"></div>
+    </div>
+  </section>
+
+  <!-- ROOM 4: TAPE VAULT -->
+  <section class="room" id="r4">
+    <div class="room-banner" style="background-image:url('assets/concepts/room_vault.jpg')">
+      <div>
+        <div class="eyebrow">ROOM 04 // UNRELEASED SNIPPETS &amp; EARLY DROPS</div>
+        <h2>The Tape Vault</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card tilt">
+        <div class="eyebrow">UNRELEASED DEMO</div>
+        <h3>It's On Me (Booth Cut)</h3>
+        <p>Raw late-night bounce tracked in one take. Heavy 808 sub with tight vocal doubles.</p>
+        <button class="btn-ghost" onclick="playTrack(0); goRoom('r2');">Load in Booth</button>
+      </div>
+      <div class="card tilt">
+        <div class="eyebrow">TOUR ERA</div>
+        <h3>Steady Smokin' (2017 Cut)</h3>
+        <p>Highway tape from cross-Canada van runs. Gritty snare snap and dusty sample chops.</p>
+        <button class="btn-ghost" onclick="playTrack(1); goRoom('r2');">Load in Booth</button>
+      </div>
+      <div class="card tilt">
+        <div class="eyebrow">DROP LIST</div>
+        <h3>Get Unreleased Stems &amp; Drops</h3>
+        <form onsubmit="event.preventDefault(); document.getElementById('vaultOk').style.display='block';">
+          <input type="email" placeholder="Your email for early drops..." required />
+          <button class="btn-amber" type="submit" style="width:100%">Join Vault List</button>
+          <div id="vaultOk" style="display:none;color:var(--amber);margin-top:8px;font-weight:700">Locked in. Watch your inbox.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 5: TOUR VAN -->
+  <section class="room" id="r5">
+    <div class="room-banner" style="background-image:url('assets/concepts/room_tourvan.jpg')">
+      <div>
+        <div class="eyebrow">ROOM 05 // LIVE SHOWS &amp; ROAD LOGS</div>
+        <h2>The Tour Van</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="margin:0">Show &amp; Rehearsal Radar</h3>
+          <button class="sticker" id="stk2" onclick="findSticker(2, this)">STICKER #2 · COLLECT</button>
+        </div>
+        <p><strong>Edmonton, AB:</strong> In-town show prep &amp; studio rehearsals active (Kryple sessions).</p>
+        <p><strong>Format:</strong> High-energy live vocals, crisp backing stems, tight transitions — zero dead air.</p>
+      </div>
+      <div class="card">
+        <h3>Request a City / Venue</h3>
+        <form onsubmit="event.preventDefault(); document.getElementById('cityOk').style.display='block';">
+          <input type="text" placeholder="City &amp; Venue (e.g. Starlite Room, Edmonton)" required />
+          <button class="btn-amber" type="submit">Pin City</button>
+          <div id="cityOk" style="display:none;color:var(--amber);margin-top:8px;font-weight:700">Pinned to the road map.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 6: MERCH TABLE -->
+  <section class="room" id="r6">
+    <div class="room-banner" style="background-image:url('assets/concepts/room_merch.jpg')">
+      <div>
+        <div class="eyebrow">ROOM 06 // LIMITED RUNS &amp; PHYSICAL DROPS</div>
+        <h2>The Merch Table</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card tilt">
+        <div class="eyebrow">LIMITED DROP</div>
+        <h3>Heavyweight Backstage Hoodie</h3>
+        <p>Matte black 450gsm fleece, minimal amber chest hit, numbered inner tag.</p>
+        <button class="btn-ghost" onclick="goRoom('r4')">Notify on Drop</button>
+      </div>
+      <div class="card tilt">
+        <div class="eyebrow">COLLECTOR</div>
+        <h3>Signed Tour Cassette + QR</h3>
+        <p>Physical tape shell with exclusive unreleased voice-note intro + digital master download.</p>
+        <button class="btn-ghost" onclick="goRoom('r4')">Notify on Drop</button>
+      </div>
+      <div class="card tilt">
+        <div class="eyebrow">SEPARATE LANE</div>
+        <h3>Looking for Everyday PC Fixes?</h3>
+        <p>1-click, zero-subscription computer tools live on a separate clean storefront.</p>
+        <a href="https://www.noellabsco.tech" target="_blank" style="color:var(--amber);font-weight:800">Open 1-Click Fixes Catalog &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 7: PRESS LOUNGE -->
+  <section class="room" id="r7">
+    <div class="room-banner" style="background:linear-gradient(135deg,#09090b,#27272a)">
+      <div>
+        <div class="eyebrow">ROOM 07 // PROMOTERS, PRESS &amp; FEATURES</div>
+        <h2>The Press Lounge</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="margin:0">1-Click Electronic Press Kit (EPK)</h3>
+          <button class="sticker" id="stk3" onclick="findSticker(3, this)">STICKER #3 · COLLECT</button>
+        </div>
+        <p>Download the instant promoter sheet (bio, Edmonton origin, production credits, and stage requirements).</p>
+        <button class="btn-amber" onclick="downloadEPK()">Download Press Kit (.txt)</button>
+      </div>
+      <div class="card">
+        <h3>Direct Booking / Feature Inquiry</h3>
+        <form onsubmit="event.preventDefault(); document.getElementById('bookOk').style.display='block';">
+          <input type="text" placeholder="Your Name / Promoter / Artist" required />
+          <input type="email" placeholder="Reply Email" required />
+          <textarea rows="3" placeholder="Show date, venue, or feature beat details..." required></textarea>
+          <button class="btn-amber" type="submit">Send Inquiry</button>
+          <div id="bookOk" style="display:none;color:var(--amber);margin-top:8px;font-weight:700">Inquiry staged for Noel.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 8: SECRET ALLEY -->
+  <section class="room" id="r8">
+    <div class="room-banner" style="background:linear-gradient(135deg,#09090b,#451a03)">
+      <div>
+        <div class="eyebrow">ROOM 08 // SCAVENGER HUNT &amp; FUTURE VIRTUAL WORLD</div>
+        <h2>The Secret Alley</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="alleyTitle">Street-Team Scavenger Hunt: 0 / 3 Stickers Found</h3>
+      <p id="alleyBody">
+        Explore Rooms <strong>03 (Lyric Book)</strong>, <strong>05 (Tour Van)</strong>, and <strong>07 (Press Lounge)</strong> to collect all 3 hidden backstage stickers and unlock the secret drop code.
+      </p>
+      <div id="alleyReward" style="display:none;padding:16px;border:1px solid var(--amber);border-radius:10px;background:rgba(245,158,11,0.12);margin-top:12px">
+        <strong style="color:var(--amber);font-size:1.1rem">UNLOCKED: VIP BACKSTAGE PASS CODE — <code>TRIPPZ-ALLEY-03</code></strong>
+        <p style="margin:6px 0 0">Future portal ready: this room connects directly to your 16-bit <strong>Virtual Trippz</strong> lore world when launched.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dock-player">
+  <div>
+    <div class="dock-title" id="dockTitle">It's On Me (Synth Booth Preview)</div>
+    <div class="dock-sub" id="dockSub">Room 02 · 92 BPM · F Minor</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-ghost" onclick="prevTrack()">&laquo;</button>
+    <button class="btn-amber" id="playBtn" onclick="togglePlay()">Play</button>
+    <button class="btn-ghost" onclick="nextTrack()">&raquo;</button>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
