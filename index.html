@@ -3,52 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trippz — Music &amp; Official Links (trippz.ca)</title>
+  <title>Trippz — Official Music &amp; Videos (trippz.ca)</title>
   <style>
     :root {
-      --bg: #080a0d;
-      --card: #11151b;
-      --border: #222936;
-      --text: #f3f6fa;
-      --muted: #9aa5b5;
-      --accent: #2dd4bf;
-      --amber: #f59e0b;
+      --bg: #08080a;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #0f292e 0%, var(--bg) 52%);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
     }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
     .hero {
       display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 24px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
       align-items: center;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px;
+      padding: 28px;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .hero { grid-template-columns: 1fr; }
     }
     .eyebrow {
       font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--muted);
       font-weight: 700;
       margin-bottom: 8px;
     }
-    h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .lead { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+    .lead { color: var(--muted); font-size: 1rem; margin-bottom: 20px; max-width: 44ch; }
     .hero-img {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -56,92 +61,200 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
       transition: opacity 0.15s ease;
     }
-    .btn:hover { opacity: 0.88; }
-    .btn-primary { background: var(--accent); color: #051314; }
-    .btn-ghost { background: #181e27; color: var(--text); border: 1px solid var(--border); }
-    .grid {
+    .btn:hover { opacity: 0.85; }
+    .btn-white { background: #ffffff; color: #08080a; }
+    .btn-dark { background: var(--surface-2); color: #ffffff; border: 1px solid var(--border); }
+    .section-head {
+      margin: 40px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+    .albums {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 20px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #71717a; }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #000;
+    }
+    .card-body { padding: 14px 16px; }
+    .card-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; }
+    .card-sub { font-size: 0.8rem; color: var(--muted); }
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .vcard img { aspect-ratio: 16 / 9; }
+    .water-row {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
+      margin-top: 20px;
     }
-    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
-    .promo-img {
+    @media (max-width: 720px) {
+      .water-row { grid-template-columns: 1fr; }
+    }
+    .water-row img {
       width: 100%;
-      max-height: 360px;
+      max-height: 340px;
       object-fit: contain;
       border-radius: 10px;
       background: #000;
     }
     footer {
-      margin-top: 32px;
-      text-align: center;
-      font-size: 0.82rem;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a { color: #ffffff; text-decoration: none; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow">Edmonton, AB · Independent Artist &amp; Producer</div>
+        <div class="eyebrow">Edmonton, AB · Artist &amp; Producer</div>
         <h1>Trippz</h1>
-        <p class="lead">Latest release: <strong>WATER</strong>. Stream the catalog on Spotify and YouTube below.</p>
+        <p class="lead">Independent hip-hop artist and producer out of Edmonton. Latest release: <strong>WATER</strong>.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://open.spotify.com/album/5KJwuvnEx7EgJ4uv5XWXy3" target="_blank" rel="noopener">Listen on Spotify</a>
-          <a class="btn btn-ghost" href="https://youtu.be/ySxlhuZboZM" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="btn btn-white" href="https://open.spotify.com/album/5KJwuvnEx7EgJ4uv5XWXy3" target="_blank" rel="noopener">Free Dope Mixtape (Spotify)</a>
+          <a class="btn btn-dark" href="https://open.spotify.com/album/2dyVONxXZKZljce896VnFj" target="_blank" rel="noopener">Scrap Sentences (Spotify)</a>
         </div>
       </div>
       <img class="hero-img" src="assets/water_portrait.png" alt="Trippz — WATER" />
     </section>
 
-    <section class="grid">
-      <div class="card">
+    <section class="water-row">
+      <img src="assets/water_promo.png" alt="Trippz — WATER Promo" />
+      <div>
         <div class="eyebrow">Latest Release</div>
-        <h2>WATER</h2>
-        <img class="promo-img" src="assets/water_promo.png" alt="Trippz WATER Promo" />
-      </div>
-
-      <div class="card">
-        <div class="eyebrow">Spotify</div>
-        <h2>Releases &amp; Playlist</h2>
+        <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px">WATER</h2>
+        <p class="lead" style="margin-bottom:16px">Official promo &amp; links across Spotify, Apple Music, Tidal, and YouTube.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://open.spotify.com/album/5KJwuvnEx7EgJ4uv5XWXy3" target="_blank" rel="noopener">Spotify Album I</a>
-          <a class="btn btn-ghost" href="https://open.spotify.com/album/2dyVONxXZKZljce896VnFj" target="_blank" rel="noopener">Spotify Album II</a>
-          <a class="btn btn-ghost" href="https://open.spotify.com/user/22y2pt4bxeljxxnkv6nzk3y5y/playlist/0OcVg0UMuSfhymFGImao4V" target="_blank" rel="noopener">Official Playlist</a>
-        </div>
-
-        <div class="eyebrow" style="margin-top:22px">YouTube</div>
-        <h2>Singles &amp; Videos</h2>
-        <div class="btn-row">
-          <a class="btn btn-ghost" href="https://youtu.be/ySxlhuZboZM" target="_blank" rel="noopener">Single 01</a>
-          <a class="btn btn-ghost" href="https://youtu.be/sS73RC68BVU" target="_blank" rel="noopener">Single 02</a>
-          <a class="btn btn-ghost" href="https://youtu.be/ZXX0eaybCCM" target="_blank" rel="noopener">Single 03</a>
-          <a class="btn btn-ghost" href="https://youtu.be/J9tr-W7ctK8" target="_blank" rel="noopener">Track 04</a>
-          <a class="btn btn-ghost" href="https://youtu.be/k9JW3S_ye28" target="_blank" rel="noopener">Track 05</a>
-          <a class="btn btn-ghost" href="https://youtu.be/oIYeS3JJdDQ" target="_blank" rel="noopener">Track 06</a>
-          <a class="btn btn-ghost" href="https://youtu.be/TL9VTYN75b0" target="_blank" rel="noopener">Track 07</a>
+          <a class="btn btn-white" href="https://youtu.be/ySxlhuZboZM" target="_blank" rel="noopener">Watch "Stronger" Video</a>
+          <a class="btn btn-dark" href="https://youtu.be/ZXX0eaybCCM" target="_blank" rel="noopener">"It's On Me" (Red Room Live)</a>
         </div>
       </div>
     </section>
 
+    <div class="section-head">
+      <h2>Spotify Releases</h2>
+      <span class="eyebrow" style="margin:0">Albums &amp; Mixtapes</span>
+    </div>
+    <section class="albums">
+      <a class="card" href="https://open.spotify.com/album/5KJwuvnEx7EgJ4uv5XWXy3" target="_blank" rel="noopener">
+        <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0297869859dfd2898ccfdc5acd" alt="Free Dope Mixtape" />
+        <div class="card-body">
+          <div class="card-title">Free Dope Mixtape</div>
+          <div class="card-sub">Spotify Album</div>
+        </div>
+      </a>
+      <a class="card" href="https://open.spotify.com/album/2dyVONxXZKZljce896VnFj" target="_blank" rel="noopener">
+        <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029c00150b8d5a1fe1b75d0934" alt="Scrap Sentences" />
+        <div class="card-body">
+          <div class="card-title">Scrap Sentences</div>
+          <div class="card-sub">Spotify Album</div>
+        </div>
+      </a>
+    </section>
+
+    <div class="section-head">
+      <h2>Videos &amp; Live Sessions</h2>
+      <span class="eyebrow" style="margin:0">YouTube</span>
+    </div>
+    <section class="videos">
+      <a class="card vcard" href="https://youtu.be/ySxlhuZboZM" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/ySxlhuZboZM/hqdefault.jpg" alt="Trippz - Stronger" />
+        <div class="card-body">
+          <div class="card-title">Trippz - Stronger</div>
+          <div class="card-sub">Official Music Video</div>
+        </div>
+      </a>
+      <a class="card vcard" href="https://youtu.be/ZXX0eaybCCM" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/ZXX0eaybCCM/hqdefault.jpg" alt="Trippz - It's On Me" />
+        <div class="card-body">
+          <div class="card-title">Trippz - It's On Me</div>
+          <div class="card-sub">Red Room Studios Live Session</div>
+        </div>
+      </a>
+      <a class="card vcard" href="https://youtu.be/J9tr-W7ctK8" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/J9tr-W7ctK8/hqdefault.jpg" alt="Merkules x Kryple x Trippz - Runnin" />
+        <div class="card-body">
+          <div class="card-title">Merkules x Kryple x Trippz - ''Runnin''</div>
+          <div class="card-sub">YouTube</div>
+        </div>
+      </a>
+      <a class="card vcard" href="https://youtu.be/sS73RC68BVU" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/sS73RC68BVU/hqdefault.jpg" alt="Doom Squad - Lost In My Mind" />
+        <div class="card-body">
+          <div class="card-title">Doom Squad - Lost In My Mind (Feat. Sonik)</div>
+          <div class="card-sub">Official Video</div>
+        </div>
+      </a>
+      <a class="card vcard" href="https://youtu.be/k9JW3S_ye28" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/k9JW3S_ye28/hqdefault.jpg" alt="Doom Squad - May 2014 Cypher" />
+        <div class="card-body">
+          <div class="card-title">Doom Squad - May 2014 Cypher ft. Sonik</div>
+          <div class="card-sub">YouTube</div>
+        </div>
+      </a>
+      <a class="card vcard" href="https://youtu.be/oIYeS3JJdDQ" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/oIYeS3JJdDQ/hqdefault.jpg" alt="Trippz - Trap Drone" />
+        <div class="card-body">
+          <div class="card-title">Trippz - Trap Drone</div>
+          <div class="card-sub">YouTube</div>
+        </div>
+      </a>
+      <a class="card vcard" href="https://youtu.be/TL9VTYN75b0" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/TL9VTYN75b0/hqdefault.jpg" alt="Trippz - Dat My Momma" />
+        <div class="card-body">
+          <div class="card-title">Trippz - Dat My Momma</div>
+          <div class="card-sub">YouTube</div>
+        </div>
+      </a>
+    </section>
+
     <footer>
-      Trippz · Edmonton, AB · Booking &amp; Features: <a href="mailto:noelwysocki@gmail.com">noelwysocki@gmail.com</a>
+      <span>Trippz · Edmonton, AB</span>
+      <span>Booking &amp; Features: <a href="mailto:noelwysocki@gmail.com">noelwysocki@gmail.com</a></span>
     </footer>
   </main>
 </body>
